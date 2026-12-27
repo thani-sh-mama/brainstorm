@@ -22,32 +22,21 @@
 html{background:var(--ground);color-scheme:dark;scrollbar-color:var(--line) var(--ground)}
 body{margin:0;min-height:100dvh;font:400 15px/1.65 var(--inter);color:var(--text);caret-color:var(--pink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 ::selection{background:var(--pink);color:var(--ground)}
-a{color:var(--pink);text-decoration:none;transition:color .15s,border-color .15s}
+a{color:var(--pink);text-decoration:none;transition:color .15s}
 a:hover{color:var(--primary-hover)}
 :where(a,button,input,textarea,select,summary):focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:2px}
 .skip{position:absolute;left:-9999px;top:var(--s1);z-index:10;padding:var(--s1) var(--s2);background:var(--ground);color:var(--primary)}
 .skip:focus{left:var(--s1)}
 .wrap{width:100%;max-width:960px;margin:0 auto;padding-left:var(--s3);padding-right:var(--s3)}
 @media(min-width:721px){.wrap{padding-left:var(--s4);padding-right:var(--s4)}}
-.top{border-bottom:1px solid var(--line)}
-.top-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s1) var(--s3);min-height:64px;padding-top:var(--s1);padding-bottom:var(--s1)}
-.wordmark{font:600 17px/1.3 var(--sg);letter-spacing:-.01em;color:var(--primary);white-space:nowrap}
-.wordmark em{font-style:normal;font-weight:500;color:var(--tertiary)}
-.back{font-size:13.5px;line-height:1.5;white-space:nowrap}
-.intro{padding-top:var(--s5)}
-@media(max-width:720px){.intro{padding-top:var(--s4)}}
-h1{margin:0;font:700 clamp(30px,6vw,44px)/1.05 var(--sg);letter-spacing:-.03em;color:var(--strong);text-wrap:balance}
-.lede{margin:var(--s2) 0 0;font-size:17px;line-height:1.55;color:var(--secondary)}
+.intro{padding-top:var(--s3)}
+.back{font-size:13.5px;line-height:1.5}
+h1{margin:12px 0 0;font:700 clamp(28px,5vw,40px)/1.05 var(--sg);letter-spacing:-.03em;color:var(--strong);text-wrap:balance}
 .stage{margin-top:var(--s4)}
 h2{margin:0 0 var(--s2);font:600 17px/1.3 var(--sg);letter-spacing:-.01em;color:var(--strong)}
-h3{margin:0 0 var(--s1);font:600 15px/1.35 var(--sg);color:var(--strong)}
 p{margin:0 0 var(--s2)}
-.band{padding:var(--s2) 0;border-top:1px solid var(--line)}
-.band:last-child{border-bottom:1px solid var(--line)}
-.note{margin:0;font-size:13.5px;line-height:1.5;color:var(--tertiary)}
-.label{margin:0 0 var(--s1);font:500 12px/1.4 var(--inter);letter-spacing:.08em;text-transform:uppercase;color:var(--tertiary)}
-.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
-@media(max-width:620px){.split{grid-template-columns:1fr}}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);padding:10px 16px;border:1px solid transparent;border-radius:6px;background:var(--pink);color:var(--ground);font:600 13.5px/1 var(--inter);cursor:pointer;transition:background .15s,transform .12s}
 .btn:hover{background:color-mix(in srgb,var(--pink) 86%,white);color:var(--ground)}
 .btn:active{transform:translateY(1px)}
@@ -58,73 +47,40 @@ p{margin:0 0 var(--s2)}
 .field{display:flex;flex-direction:column;gap:6px}
 .field label{font-size:13.5px;line-height:1.5;color:var(--secondary)}
 .field input,.field textarea,.field select{width:100%;padding:10px 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--ground);color:var(--text);font:400 15px/1.5 var(--inter)}
-.field input::placeholder,.field textarea::placeholder{color:var(--tertiary)}
 .field input:hover,.field textarea:hover,.field select:hover{border-color:var(--tertiary)}
 .field input:focus-visible,.field textarea:focus-visible,.field select:focus-visible{outline:2px solid var(--pink);outline-offset:1px;border-color:transparent}
-.chips{display:flex;flex-wrap:wrap;gap:var(--s1)}
-.chip{padding:5px 10px;border:1px solid var(--line-strong);border-radius:999px;font-size:12px;line-height:1.4;letter-spacing:.04em;color:var(--secondary)}
-.chip[aria-pressed="true"]{border-color:var(--pink);color:var(--pink)}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;font-variant-numeric:tabular-nums}
-footer{border-top:1px solid var(--line);margin-top:var(--s6)}
-@media(max-width:720px){footer{margin-top:var(--s5)}}
-.foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s1) var(--s3);padding-top:var(--s3);padding-bottom:var(--s5)}
-.foot-in p{margin:0;font-size:13.5px;line-height:1.5;color:var(--tertiary)}
-p,li{text-wrap:pretty}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-
-/* App additions */
-[hidden]{display:none!important}
-.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.auth{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3)}
-.auth .auth-copy h2{margin:0 0 var(--s1);font:600 22px/1.25 var(--sg);letter-spacing:-.015em;color:var(--strong)}
-.auth .note{margin:0}
+#loginview{display:flex;flex-direction:column;min-height:calc(100dvh - 56px)}
+.loginbox{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:360px;margin:0 auto;padding-bottom:12vh}
+.loginbox h1{margin:0 0 var(--s4)}
 .authform .field+.field{margin-top:var(--s2)}
-.authform .btn{margin-top:var(--s3)}
-@media(min-width:860px){
-  .auth{grid-template-columns:minmax(0,1fr) 380px;gap:var(--s4);align-items:start}
-}
-.hrow{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:var(--s2);padding-bottom:var(--s2);border-bottom:1px solid var(--line)}
-.hname{margin:0;font:600 22px/1.2 var(--sg);letter-spacing:-.015em;color:var(--strong)}
+.authform .btn{margin-top:var(--s3);width:100%}
+#app{margin-top:0}
+#app .intro{padding-top:var(--s3)}
+.hrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2);padding-bottom:var(--s2);border-bottom:1px solid var(--line)}
+.hname{margin:0;font:600 20px/1.25 var(--sg);letter-spacing:-.015em;color:var(--strong)}
 .hname:focus{outline:none}
-.hmeta{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--tertiary)}
-.overview{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--s4);align-items:start;margin-top:var(--s3)}
-@media(max-width:620px){.overview{grid-template-columns:1fr}}
-.planfig{margin:0}
+.appgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s4);align-items:start;margin-top:var(--s3)}
+@media(min-width:860px){.appgrid{grid-template-columns:440px minmax(0,1fr)}}
+.planfig{margin:0;max-width:440px}
 .planfig svg{display:block;width:100%;height:auto}
-.planfig figcaption{margin-top:8px}
-.rooms{list-style:none;margin:0;padding:0}
-.rooms li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.45}
-.rooms li:first-child{padding-top:0}
-.rooms b{font-weight:500;color:var(--text)}
-.rooms span{color:var(--tertiary);font-variant-numeric:tabular-nums}
-.listh{margin:0 0 6px;font:500 12px/1.4 var(--inter);letter-spacing:.08em;text-transform:uppercase;color:var(--tertiary)}
-.roomcol .listh+.rooms+.listh{margin-top:var(--s3)}
-.ask{margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--line)}
 .askform{display:flex;gap:var(--s1);flex-wrap:wrap}
-.qin{flex:1 1 240px;min-width:0;padding:10px 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--ground);color:var(--text);font:400 15px/1.5 var(--inter)}
-.qin::placeholder{color:var(--tertiary)}
+.qin{flex:1 1 200px;min-width:0;padding:10px 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--ground);color:var(--text);font:400 15px/1.5 var(--inter)}
 .qin:hover{border-color:var(--tertiary)}
 .qin:focus-visible{outline:2px solid var(--pink);outline-offset:1px;border-color:transparent}
 .qchips{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s2)}
 .qchip{padding:6px 12px;border:1px solid var(--line-strong);border-radius:999px;background:transparent;color:var(--secondary);font:400 13.5px/1.4 var(--inter);cursor:pointer;text-align:left;transition:border-color .15s,color .15s}
 .qchip:hover{border-color:var(--pink);color:var(--pink)}
-.ask>.note{margin-top:var(--s2)}
 .answer{margin-top:var(--s3);padding-top:var(--s2);border-top:1px solid var(--line);scroll-margin-top:var(--s3)}
-.answer h3{margin:0 0 8px;font:400 14px/1.5 var(--inter);color:var(--secondary)}
-.answer.with-fig{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3);align-items:start}
-@media(min-width:860px){.answer.with-fig{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--s4)}}
-.answer.with-fig .fig{margin:0}
-.ans-copy{min-width:0}
-.verdict{margin:0 0 var(--s2);font:700 clamp(22px,3.4vw,28px)/1.15 var(--sg);letter-spacing:-.02em;color:var(--strong)}
+.verdict{margin:0 0 var(--s2);font:700 clamp(22px,3.4vw,30px)/1.15 var(--sg);letter-spacing:-.02em;color:var(--strong)}
 .facts{list-style:none;margin:0 0 var(--s3);padding:0}
 .facts li{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.45}
 .facts b{font-weight:500;color:var(--strong)}
 .facts span{color:var(--secondary)}
 .facts em{margin-left:auto;font-style:normal;color:var(--pink);font-variant-numeric:tabular-nums}
-.fig{margin:0 0 var(--s1)}
+.fig{margin:0}
 .fig svg{display:block;width:100%;height:auto}
-.fig figcaption{margin-top:8px}
-.seg{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line-strong);border-radius:6px;margin:0 0 var(--s2)}
+.figcap{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--tertiary)}
+.seg{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line-strong);border-radius:6px;margin:0 0 var(--s3)}
 .segbtn{padding:6px 12px;border:0;border-radius:4px;background:transparent;color:var(--secondary);font:500 13.5px/1.4 var(--inter);cursor:pointer}
 .segbtn:hover{color:var(--primary)}
 .segbtn[aria-pressed="true"]{background:color-mix(in srgb,var(--pink) 20%,transparent);color:var(--pink)}
@@ -143,29 +99,20 @@ p,li{text-wrap:pretty}
 .sofa-live,.sofa-ghost{transition:opacity .22s ease-out}
 #look-wrap[data-state="before"] .sofa-live{opacity:0}
 #look-wrap[data-state="with"] .sofa-ghost{opacity:0}
+p,li{text-wrap:pretty}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap top-in">
-    <span class="wordmark">aivara <em>prototype</em></span>
-    <a class="back" href="../">← Back to the plan</a>
-  </div>
-</header>
 <main id="main" class="wrap">
-  <header class="intro">
-    <h1>Ask your home</h1>
-    <p class="lede">One example flat and three wired questions. Mock sign-in, canned answers, no AI model — the point is to try the loop: ask in words, get a verdict and a picture.</p>
-  </header>
-
-  <section class="stage" aria-label="Prototype">
-
-    <div id="auth" class="auth">
-      <div class="auth-copy">
-        <h2>Sign in to your home</h2>
-        <p class="note">Mock login — any email and password work, nothing is checked, stored or sent.</p>
-      </div>
+  <div id="loginview">
+    <header class="intro">
+      <a class="back" href="../">← Back</a>
+    </header>
+    <div class="loginbox">
+      <h1>Ask your home</h1>
+      <div id="auth" class="auth">
       <form id="auth-form" class="authform">
         <div class="field">
           <label for="email">Email</label>
@@ -173,239 +120,194 @@ p,li{text-wrap:pretty}
         </div>
         <div class="field">
           <label for="password">Password</label>
-          <input id="password" type="password" value="" placeholder="Any password works" autocomplete="off" />
+          <input id="password" type="password" value="" autocomplete="off" />
         </div>
-        <button class="btn" type="submit">Sign in — demo</button>
+        <button class="btn" type="submit">Sign in</button>
       </form>
+      </div>
     </div>
+  </div>
 
-    <div id="app" hidden>
-      <div class="hrow">
-        <div>
-          <h2 class="hname" id="home-name" tabindex="-1">Lindgatan 4B, 2 tr</h2>
-          <p class="hmeta">Thanish's example flat · 2 rooms + kitchen · 52.7 m² inside · ceiling 2.6 m</p>
-        </div>
+  <section class="stage" id="app" hidden aria-label="Prototype">
+    <header class="intro apphead">
+      <a class="back" href="../">← Back</a>
+    </header>
+    <div class="hrow">
+        <h2 class="hname" id="home-name" tabindex="-1">Lindgatan 4B, 2 tr</h2>
         <button class="btn ghost sm" type="button" id="signout">Sign out</button>
       </div>
-
-      <div class="overview">
+      <div class="appgrid">
         <figure class="planfig">
-          <svg class="plan-svg ov" viewBox="0 0 492 492" role="img" aria-label="Floor plan of the example flat: living room and bedroom on the left; kitchen, bathroom and hall on the right.">
-            <rect class="wall" x="12" y="12" width="468" height="468" rx="2"/>
-            <rect class="room" x="24" y="24" width="276" height="204"/>
-            <rect class="room" x="24" y="240" width="276" height="228"/>
-            <rect class="room" x="312" y="24" width="168" height="144"/>
-            <rect class="room" x="312" y="180" width="168" height="96"/>
-            <rect class="room" x="312" y="288" width="168" height="180"/>
-            <text class="rn" x="40" y="52">Living room</text>
-            <text x="40" y="72">4.6 × 3.4 m</text>
-            <text class="rn" x="40" y="268">Bedroom</text>
-            <text x="40" y="288">4.6 × 3.8 m</text>
-            <text class="rn" x="328" y="52">Kitchen</text>
-            <text x="328" y="72">2.8 × 2.4 m</text>
-            <text class="rn" x="328" y="208">Bathroom</text>
-            <text x="328" y="228">2.8 × 1.6 m</text>
-            <text class="rn" x="328" y="316">Hall</text>
-            <text x="328" y="336">2.8 × 3.0 m</text>
-          </svg>
-          <figcaption class="note">Example flat, rooms to scale.</figcaption>
+<svg class="plan-svg ov" viewBox="0 0 492 492" role="img" aria-label="Floor plan of the example flat: living room and bedroom on the left; kitchen, bathroom and hall on the right.">
+                      <rect class="wall" x="12" y="12" width="468" height="468" rx="2"/>
+                      <rect class="room" x="24" y="24" width="276" height="204"/>
+                      <rect class="room" x="24" y="240" width="276" height="228"/>
+                      <rect class="room" x="312" y="24" width="168" height="144"/>
+                      <rect class="room" x="312" y="180" width="168" height="96"/>
+                      <rect class="room" x="312" y="288" width="168" height="180"/>
+                      <text class="rn" x="40" y="52">Living room</text>
+                      <text x="40" y="72">4.6 × 3.4 m</text>
+                      <text class="rn" x="40" y="268">Bedroom</text>
+                      <text x="40" y="288">4.6 × 3.8 m</text>
+                      <text class="rn" x="328" y="52">Kitchen</text>
+                      <text x="328" y="72">2.8 × 2.4 m</text>
+                      <text class="rn" x="328" y="208">Bathroom</text>
+                      <text x="328" y="228">2.8 × 1.6 m</text>
+                      <text class="rn" x="328" y="316">Hall</text>
+                      <text x="328" y="336">2.8 × 3.0 m</text>
+                    </svg>
         </figure>
-        <div class="roomcol">
-        <h4 class="listh">Rooms</h4>
-        <ul class="rooms" aria-label="Rooms">
-          <li><b>Living room</b><span>4.6 × 3.4 m · 15.6 m²</span></li>
-          <li><b>Bedroom</b><span>4.6 × 3.8 m · 17.5 m²</span></li>
-          <li><b>Kitchen</b><span>2.8 × 2.4 m · 6.7 m²</span></li>
-          <li><b>Bathroom</b><span>2.8 × 1.6 m · 4.5 m²</span></li>
-          <li><b>Hall</b><span>2.8 × 3.0 m · 8.4 m²</span></li>
-        </ul>
-        <h4 class="listh">Also on the sheet</h4>
-        <ul class="rooms" aria-label="Also on the home sheet">
-          <li><b>Plan</b><span>example flat</span></li>
-          <li><b>Photos</b><span>3 mock</span></li>
-          <li><b>Ceiling</b><span>2.6 m</span></li>
-          <li><b>Questions</b><span>3 wired</span></li>
-        </ul>
-        </div>
-      </div>
-
-      <section class="ask" aria-labelledby="ask-h">
-        <h2 id="ask-h">Ask about this home</h2>
-        <form id="ask-form" class="askform">
-          <label class="sr" for="q">Your question</label>
-          <input id="q" class="qin" name="q" type="text" placeholder="Would this sofa fit in my bedroom?" autocomplete="off" required />
-          <button class="btn" type="submit">Ask</button>
-        </form>
-        <div class="qchips" role="group" aria-label="Wired questions">
-          <button type="button" class="qchip" data-q="fit">Would this sofa fit in my bedroom?</button>
-          <button type="button" class="qchip" data-q="look">How would this sofa look in my living room?</button>
-          <button type="button" class="qchip" data-q="arrange">Arrange these furniture in my house</button>
-        </div>
-        <p class="note">Three canned answers, no AI model. Tap a question or type your own words.</p>
-
-        <div id="answers">
-          <article id="ans-fit" class="answer with-fig" hidden tabindex="-1">
-            <div class="ans-copy">
-            <h3>Would this sofa fit in my bedroom?</h3>
-            <p class="verdict">Yes — 12 cm to spare.</p>
-            <p>Between the wardrobe and the radiator there are 230 cm of clear wall, and 96 cm of floor before the bed. The sofa is 218 × 92 cm, so 12 cm is left across the wall and 4 cm within the depth.</p>
-            <ul class="facts">
-              <li><b>Width</b><span>sofa 218 cm · clear wall 230 cm</span><em>12 cm total spare</em></li>
-              <li><b>Depth</b><span>sofa 92 cm · floor to bed 96 cm</span><em>4 cm spare</em></li>
-            </ul>
-            </div>
-            <figure class="fig">
-              <svg class="plan-svg" viewBox="0 0 360 300" role="img" aria-label="Bedroom plan crop: the sofa placed between the wardrobe and the radiator, leaving 12 centimetres.">
-                <rect class="room" x="40" y="40" width="276" height="228"/>
-                <rect class="exist" x="42" y="42" width="98" height="32" rx="2"/>
-                <text x="91" y="63" text-anchor="middle">Wardrobe</text>
-                <rect class="exist" x="282" y="42" width="32" height="10" rx="2"/>
-                <g stroke="#5b6077" stroke-width="1" stroke-opacity=".8">
-                  <line x1="288" y1="44" x2="288" y2="50"/>
-                  <line x1="298" y1="44" x2="298" y2="50"/>
-                  <line x1="308" y1="44" x2="308" y2="50"/>
-                </g>
-                <line x1="140" y1="24" x2="282" y2="24" stroke="#8b93a1" stroke-width="1"/>
-                <line x1="140" y1="20" x2="140" y2="28" stroke="#8b93a1" stroke-width="1"/>
-                <line x1="282" y1="20" x2="282" y2="28" stroke="#8b93a1" stroke-width="1"/>
-                <text x="211" y="16" text-anchor="middle">230 cm clear</text>
-                <line x1="30" y1="136" x2="180" y2="136" stroke="#8b93a1" stroke-opacity=".4" stroke-dasharray="3 3"/>
-                <line x1="28" y1="40" x2="28" y2="136" stroke="#8b93a1" stroke-width="1"/>
-                <line x1="24" y1="40" x2="32" y2="40" stroke="#8b93a1" stroke-width="1"/>
-                <line x1="24" y1="136" x2="32" y2="136" stroke="#8b93a1" stroke-width="1"/>
-                <text x="18" y="88" text-anchor="middle" fill="#9aa0ae" transform="rotate(-90 18 88)">96 cm</text>
-                <rect class="furn" x="145" y="42" width="131" height="55" rx="4"/>
-                <line x1="145" y1="58" x2="276" y2="58" stroke="#f7a8d8" stroke-opacity=".45" stroke-width="1"/>
-                <line x1="210.5" y1="58" x2="210.5" y2="97" stroke="#f7a8d8" stroke-opacity=".35" stroke-width="1"/>
-                <text class="ltxt" x="210.5" y="76" text-anchor="middle">218 × 92 cm</text>
-                <rect class="exist" x="180" y="136" width="96" height="120" rx="3"/>
-                <rect class="exist-2" x="186" y="142" width="40" height="18" rx="2"/>
-                <rect class="exist-2" x="230" y="142" width="40" height="18" rx="2"/>
-                <text x="228" y="248" text-anchor="middle">Bed</text>
-              </svg>
-              <figcaption class="note">Bedroom crop, to scale. Clear wall 230 cm between the wardrobe and the radiator; 96 cm of floor before the bed.</figcaption>
-            </figure>
-          </article>
-
-          <article id="ans-look" class="answer with-fig" hidden tabindex="-1">
-            <div class="ans-copy">
-            <h3>How would this sofa look in my living room?</h3>
-            <p class="verdict">Along the window wall — toggle to compare.</p>
-            <div class="seg" role="group" aria-label="Compare without and with the sofa">
-              <button type="button" class="segbtn" data-look="before" aria-pressed="false">Without sofa</button>
-              <button type="button" class="segbtn" data-look="with" aria-pressed="true">With the sofa</button>
-            </div>
-            </div>
-            <figure class="fig">
-              <div id="look-wrap" data-state="with">
-                <svg class="plan-svg" viewBox="0 0 492 300" role="img" aria-label="Schematic elevation of the living room: the sofa to the right of the window, side table beside it.">
-                  <rect x="0" y="0" width="492" height="232" fill="#0f1124"/>
-                  <rect x="0" y="232" width="492" height="68" fill="#0a0b17"/>
-                  <line x1="0" y1="232" x2="492" y2="232" stroke="#2b2e41" stroke-width="2"/>
-                  <rect x="48" y="36" width="140" height="120" fill="#090a15" stroke="#3a3e52" stroke-width="1.5"/>
-                  <line x1="118" y1="36" x2="118" y2="156" stroke="#3a3e52" stroke-width="1.2"/>
-                  <line x1="48" y1="96" x2="188" y2="96" stroke="#3a3e52" stroke-width="1.2"/>
-                  <rect x="62" y="166" width="112" height="20" rx="2" fill="none" stroke="#5b6077" stroke-width="1.2"/>
-                  <g stroke="#5b6077" stroke-width="1" stroke-opacity=".7">
-                    <line x1="74" y1="168" x2="74" y2="184"/>
-                    <line x1="86" y1="168" x2="86" y2="184"/>
-                    <line x1="98" y1="168" x2="98" y2="184"/>
-                    <line x1="110" y1="168" x2="110" y2="184"/>
-                    <line x1="122" y1="168" x2="122" y2="184"/>
-                    <line x1="134" y1="168" x2="134" y2="184"/>
-                    <line x1="146" y1="168" x2="146" y2="184"/>
-                    <line x1="158" y1="168" x2="158" y2="184"/>
-                  </g>
-                  <g class="sofa-ghost">
-                    <rect x="206" y="124" width="205" height="108" rx="10" fill="none" stroke="#f7a8d8" stroke-width="1.2" stroke-opacity=".55" stroke-dasharray="5 5"/>
-                    <text class="flab" x="308.5" y="256" text-anchor="middle">sofa · 218 × 92 cm would sit here</text>
-                  </g>
-                  <g class="sofa-live">
-                    <line x1="220" y1="222" x2="220" y2="232" stroke="#8b93a1" stroke-width="2"/>
-                    <line x1="406" y1="222" x2="406" y2="232" stroke="#8b93a1" stroke-width="2"/>
-                    <rect x="206" y="124" width="205" height="58" rx="10" fill="#3b2a3d" stroke="#f7a8d8" stroke-width="1.4"/>
-                    <rect x="206" y="176" width="205" height="46" rx="6" fill="#4b3648" stroke="#f7a8d8" stroke-width="1.4"/>
-                    <rect x="198" y="148" width="24" height="76" rx="8" fill="#33253a" stroke="#f7a8d8" stroke-width="1.4"/>
-                    <rect x="395" y="148" width="24" height="76" rx="8" fill="#33253a" stroke="#f7a8d8" stroke-width="1.4"/>
-                    <line x1="309" y1="128" x2="309" y2="218" stroke="#f7a8d8" stroke-width="1" stroke-opacity=".35"/>
-                    <line x1="448" y1="170" x2="448" y2="230" stroke="#6b7189" stroke-width="2"/>
-                    <ellipse cx="448" cy="166" rx="22" ry="6" fill="#14162a" stroke="#6b7189" stroke-width="1.4"/>
-                    <ellipse cx="448" cy="230" rx="13" ry="4" fill="#14162a" stroke="#6b7189" stroke-width="1.4"/>
-                  </g>
-                </svg>
+        <section aria-label="Ask">
+          <form id="ask-form" class="askform">
+            <label class="sr" for="q">Your question</label>
+            <input id="q" class="qin" name="q" type="text" autocomplete="off" required />
+            <button class="btn" type="submit">Ask</button>
+          </form>
+          <div class="qchips" role="group" aria-label="Questions">
+            <button type="button" class="qchip" data-q="fit">Would this sofa fit in my bedroom?</button>
+            <button type="button" class="qchip" data-q="look">How would this sofa look in my living room?</button>
+            <button type="button" class="qchip" data-q="arrange">Arrange these furniture in my house</button>
+          </div>
+          <div id="answers">
+            <article id="ans-fit" class="answer" hidden tabindex="-1">
+              <p class="verdict">Yes — 12 cm along the wall, 4 cm in front.</p>
+              <ul class="facts">
+                <li><b>Width</b><span>sofa 218 cm · clear wall 230 cm</span><em>12 cm spare</em></li>
+                <li><b>Depth</b><span>sofa 92 cm · wall to bed 96 cm</span><em>4 cm spare</em></li>
+              </ul>
+              <figure class="fig">
+<svg class="plan-svg" viewBox="0 0 360 300" role="img" aria-label="Bedroom plan crop: the sofa placed between the wardrobe and the radiator, leaving 12 centimetres.">
+                                <rect class="room" x="40" y="40" width="276" height="228"/>
+                                <rect class="exist" x="42" y="42" width="98" height="32" rx="2"/>
+                                <text x="91" y="63" text-anchor="middle">Wardrobe</text>
+                                <rect class="exist" x="282" y="42" width="32" height="10" rx="2"/>
+                                <g stroke="#5b6077" stroke-width="1" stroke-opacity=".8">
+                                  <line x1="288" y1="44" x2="288" y2="50"/>
+                                  <line x1="298" y1="44" x2="298" y2="50"/>
+                                  <line x1="308" y1="44" x2="308" y2="50"/>
+                                </g>
+                                <line x1="140" y1="24" x2="282" y2="24" stroke="#8b93a1" stroke-width="1"/>
+                                <line x1="140" y1="20" x2="140" y2="28" stroke="#8b93a1" stroke-width="1"/>
+                                <line x1="282" y1="20" x2="282" y2="28" stroke="#8b93a1" stroke-width="1"/>
+                                <text x="211" y="16" text-anchor="middle">230 cm clear</text>
+                                <line x1="30" y1="136" x2="180" y2="136" stroke="#8b93a1" stroke-opacity=".4" stroke-dasharray="3 3"/>
+                                <line x1="28" y1="40" x2="28" y2="136" stroke="#8b93a1" stroke-width="1"/>
+                                <line x1="24" y1="40" x2="32" y2="40" stroke="#8b93a1" stroke-width="1"/>
+                                <line x1="24" y1="136" x2="32" y2="136" stroke="#8b93a1" stroke-width="1"/>
+                                <text x="18" y="88" text-anchor="middle" fill="#9aa0ae" transform="rotate(-90 18 88)">96 cm</text>
+                                <rect class="furn" x="145" y="42" width="131" height="55" rx="4"/>
+                                <line x1="145" y1="58" x2="276" y2="58" stroke="#f7a8d8" stroke-opacity=".45" stroke-width="1"/>
+                                <line x1="210.5" y1="58" x2="210.5" y2="97" stroke="#f7a8d8" stroke-opacity=".35" stroke-width="1"/>
+                                <text class="ltxt" x="210.5" y="76" text-anchor="middle">218 × 92 cm</text>
+                                <rect class="exist" x="180" y="136" width="96" height="120" rx="3"/>
+                                <rect class="exist-2" x="186" y="142" width="40" height="18" rx="2"/>
+                                <rect class="exist-2" x="230" y="142" width="40" height="18" rx="2"/>
+                                <text x="228" y="248" text-anchor="middle">Bed</text>
+                              </svg>
+              </figure>
+            </article>
+            <article id="ans-look" class="answer" hidden tabindex="-1">
+              <p class="verdict">Along the window wall.</p>
+              <div class="seg" role="group" aria-label="Compare without and with the sofa">
+                <button type="button" class="segbtn" data-look="before" aria-pressed="false">Without sofa</button>
+                <button type="button" class="segbtn" data-look="with" aria-pressed="true">With the sofa</button>
               </div>
-              <figcaption class="note">Generated picture — a schematic elevation of the living room, not a photo.</figcaption>
-            </figure>
-          </article>
-
-          <article id="ans-arrange" class="answer with-fig" hidden tabindex="-1">
-            <div class="ans-copy">
-            <h3>Arrange these furniture in my house</h3>
-            <p class="verdict">Here is a plan with all three placed.</p>
-            <p>All three fit alongside the bed and wardrobe that are already there. The dining table only fits the kitchen lengthwise — 140 cm along the 280 cm wall.</p>
-            <ul class="facts">
-              <li><b>Sofa</b><span>Living room, top wall</span><em>218 × 92 cm</em></li>
-              <li><b>Armchair</b><span>Living room, lower corner</span><em>80 × 80 cm</em></li>
-              <li><b>Dining table</b><span>Kitchen, lengthwise · four chairs</span><em>140 × 80 cm</em></li>
-            </ul>
-            </div>
-            <figure class="fig">
-              <svg class="plan-svg" viewBox="0 0 492 492" role="img" aria-label="Arrangement plan: sofa and armchair in the living room, dining table and four chairs in the kitchen, bed and wardrobe already in the bedroom.">
-                <rect class="wall" x="12" y="12" width="468" height="468" rx="2"/>
-                <rect class="room" x="24" y="24" width="276" height="204"/>
-                <rect class="room" x="24" y="240" width="276" height="228"/>
-                <rect class="room" x="312" y="24" width="168" height="144"/>
-                <rect class="room" x="312" y="180" width="168" height="96"/>
-                <rect class="room" x="312" y="288" width="168" height="180"/>
-                <text class="rn" x="40" y="50">Living room</text>
-                <text x="40" y="68">4.6 × 3.4 m</text>
-                <text class="rn" x="40" y="266">Bedroom</text>
-                <text x="40" y="284">4.6 × 3.8 m</text>
-                <text class="rn" x="328" y="50">Kitchen</text>
-                <text x="328" y="68">2.8 × 2.4 m</text>
-                <text class="rn" x="328" y="204">Bathroom</text>
-                <text x="328" y="222">2.8 × 1.6 m</text>
-                <text class="rn" x="328" y="312">Hall</text>
-                <text x="328" y="330">2.8 × 3.0 m</text>
-                <rect class="exist" x="170" y="320" width="96" height="120" rx="3"/>
-                <rect class="exist-2" x="176" y="326" width="40" height="18" rx="2"/>
-                <rect class="exist-2" x="220" y="326" width="40" height="18" rx="2"/>
-                <text x="218" y="432" text-anchor="middle">Bed</text>
-                <rect class="exist" x="262" y="252" width="34" height="62" rx="2"/>
-                <text x="279" y="283" text-anchor="middle" transform="rotate(90 279 283)" font-size="10">Wardrobe</text>
-                <rect class="furn" x="150" y="44" width="131" height="55" rx="4"/>
-                <text class="flab" x="215.5" y="115" text-anchor="middle">Sofa</text>
-                <rect class="furn" x="232" y="140" width="48" height="48" rx="6"/>
-                <text class="flab" x="256" y="204" text-anchor="middle">Armchair</text>
-                <rect class="furn-soft" x="366" y="84" width="22" height="14" rx="3"/>
-                <rect class="furn-soft" x="404" y="84" width="22" height="14" rx="3"/>
-                <rect class="furn" x="354" y="102" width="84" height="40" rx="4"/>
-                <rect class="furn-soft" x="366" y="144" width="22" height="14" rx="3"/>
-                <rect class="furn-soft" x="404" y="144" width="22" height="14" rx="3"/>
-              </svg>
-              <figcaption class="note">Arrangement plan, to scale. Pink = the new pieces: sofa, armchair, dining table with four chairs; grey = the bed and wardrobe already in the flat.</figcaption>
-            </figure>
-          </article>
-
-          <article id="ans-other" class="answer" hidden tabindex="-1">
-            <h3>Only three questions are wired in this POC.</h3>
-            <p class="verdict">Pick one of the chips above.</p>
-            <p>The fit check, the look in the living room and the furniture arrangement have canned answers. Nothing you type is sent anywhere or stored.</p>
-          </article>
-        </div>
-      </section>
-    </div>
+              <figure class="fig">
+                <div id="look-wrap" data-state="with">
+<svg class="plan-svg" viewBox="0 0 492 300" role="img" aria-label="Schematic elevation of the living room: the sofa to the right of the window, side table beside it.">
+                                    <rect x="0" y="0" width="492" height="232" fill="#0f1124"/>
+                                    <rect x="0" y="232" width="492" height="68" fill="#0a0b17"/>
+                                    <line x1="0" y1="232" x2="492" y2="232" stroke="#2b2e41" stroke-width="2"/>
+                                    <rect x="48" y="36" width="140" height="120" fill="#090a15" stroke="#3a3e52" stroke-width="1.5"/>
+                                    <line x1="118" y1="36" x2="118" y2="156" stroke="#3a3e52" stroke-width="1.2"/>
+                                    <line x1="48" y1="96" x2="188" y2="96" stroke="#3a3e52" stroke-width="1.2"/>
+                                    <rect x="62" y="166" width="112" height="20" rx="2" fill="none" stroke="#5b6077" stroke-width="1.2"/>
+                                    <g stroke="#5b6077" stroke-width="1" stroke-opacity=".7">
+                                      <line x1="74" y1="168" x2="74" y2="184"/>
+                                      <line x1="86" y1="168" x2="86" y2="184"/>
+                                      <line x1="98" y1="168" x2="98" y2="184"/>
+                                      <line x1="110" y1="168" x2="110" y2="184"/>
+                                      <line x1="122" y1="168" x2="122" y2="184"/>
+                                      <line x1="134" y1="168" x2="134" y2="184"/>
+                                      <line x1="146" y1="168" x2="146" y2="184"/>
+                                      <line x1="158" y1="168" x2="158" y2="184"/>
+                                    </g>
+                                    <g class="sofa-ghost">
+                                      <rect x="206" y="124" width="205" height="108" rx="10" fill="none" stroke="#f7a8d8" stroke-width="1.2" stroke-opacity=".55" stroke-dasharray="5 5"/>
+                                      <text class="flab" x="308.5" y="256" text-anchor="middle">sofa · 218 × 92 cm would sit here</text>
+                                    </g>
+                                    <g class="sofa-live">
+                                      <line x1="220" y1="222" x2="220" y2="232" stroke="#8b93a1" stroke-width="2"/>
+                                      <line x1="406" y1="222" x2="406" y2="232" stroke="#8b93a1" stroke-width="2"/>
+                                      <rect x="206" y="124" width="205" height="58" rx="10" fill="#3b2a3d" stroke="#f7a8d8" stroke-width="1.4"/>
+                                      <rect x="206" y="176" width="205" height="46" rx="6" fill="#4b3648" stroke="#f7a8d8" stroke-width="1.4"/>
+                                      <rect x="198" y="148" width="24" height="76" rx="8" fill="#33253a" stroke="#f7a8d8" stroke-width="1.4"/>
+                                      <rect x="395" y="148" width="24" height="76" rx="8" fill="#33253a" stroke="#f7a8d8" stroke-width="1.4"/>
+                                      <line x1="309" y1="128" x2="309" y2="218" stroke="#f7a8d8" stroke-width="1" stroke-opacity=".35"/>
+                                      <line x1="448" y1="170" x2="448" y2="230" stroke="#6b7189" stroke-width="2"/>
+                                      <ellipse cx="448" cy="166" rx="22" ry="6" fill="#14162a" stroke="#6b7189" stroke-width="1.4"/>
+                                      <ellipse cx="448" cy="230" rx="13" ry="4" fill="#14162a" stroke="#6b7189" stroke-width="1.4"/>
+                                    </g>
+                                  </svg>
+                </div>
+                <figcaption class="figcap">Schematic, not a photo.</figcaption>
+              </figure>
+            </article>
+            <article id="ans-arrange" class="answer" hidden tabindex="-1">
+              <p class="verdict">Here is a plan with all three placed.</p>
+              <ul class="facts">
+                <li><b>Sofa</b><span>Living room, top wall</span><em>218 × 92 cm</em></li>
+                <li><b>Armchair</b><span>Living room, lower corner</span><em>80 × 80 cm</em></li>
+                <li><b>Dining table</b><span>Kitchen, lengthwise · four chairs</span><em>140 × 80 cm</em></li>
+              </ul>
+              <figure class="fig">
+<svg class="plan-svg" viewBox="0 0 492 492" role="img" aria-label="Arrangement plan: sofa and armchair in the living room, dining table and four chairs in the kitchen, bed and wardrobe already in the bedroom.">
+                                <rect class="wall" x="12" y="12" width="468" height="468" rx="2"/>
+                                <rect class="room" x="24" y="24" width="276" height="204"/>
+                                <rect class="room" x="24" y="240" width="276" height="228"/>
+                                <rect class="room" x="312" y="24" width="168" height="144"/>
+                                <rect class="room" x="312" y="180" width="168" height="96"/>
+                                <rect class="room" x="312" y="288" width="168" height="180"/>
+                                <text class="rn" x="40" y="50">Living room</text>
+                                <text x="40" y="68">4.6 × 3.4 m</text>
+                                <text class="rn" x="40" y="266">Bedroom</text>
+                                <text x="40" y="284">4.6 × 3.8 m</text>
+                                <text class="rn" x="328" y="50">Kitchen</text>
+                                <text x="328" y="68">2.8 × 2.4 m</text>
+                                <text class="rn" x="328" y="204">Bathroom</text>
+                                <text x="328" y="222">2.8 × 1.6 m</text>
+                                <text class="rn" x="328" y="312">Hall</text>
+                                <text x="328" y="330">2.8 × 3.0 m</text>
+                                <rect class="exist" x="170" y="320" width="96" height="120" rx="3"/>
+                                <rect class="exist-2" x="176" y="326" width="40" height="18" rx="2"/>
+                                <rect class="exist-2" x="220" y="326" width="40" height="18" rx="2"/>
+                                <text x="218" y="432" text-anchor="middle">Bed</text>
+                                <rect class="exist" x="262" y="252" width="34" height="62" rx="2"/>
+                                <text x="279" y="283" text-anchor="middle" transform="rotate(90 279 283)" font-size="10">Wardrobe</text>
+                                <rect class="furn" x="150" y="44" width="131" height="55" rx="4"/>
+                                <text class="flab" x="215.5" y="115" text-anchor="middle">Sofa</text>
+                                <rect class="furn" x="232" y="140" width="48" height="48" rx="6"/>
+                                <text class="flab" x="256" y="204" text-anchor="middle">Armchair</text>
+                                <rect class="furn-soft" x="366" y="84" width="22" height="14" rx="3"/>
+                                <rect class="furn-soft" x="404" y="84" width="22" height="14" rx="3"/>
+                                <rect class="furn" x="354" y="102" width="84" height="40" rx="4"/>
+                                <rect class="furn-soft" x="366" y="144" width="22" height="14" rx="3"/>
+                                <rect class="furn-soft" x="404" y="144" width="22" height="14" rx="3"/>
+                              </svg>
+                <figcaption class="figcap">Pink = new pieces · grey = existing.</figcaption>
+              </figure>
+            </article>
+            <article id="ans-other" class="answer" hidden tabindex="-1">
+              <p class="verdict">Try one of the three questions above.</p>
+            </article>
+          </div>
+        </section>
+      </div>
   </section>
 </main>
-<footer>
-  <div class="wrap foot-in">
-    <p>Prototype for the plan · canned data, example flat, mock login</p>
-    <p><a href="../">Plan</a></p>
-  </div>
-</footer>
 <script>
 (() => {
-  const auth = document.getElementById('auth');
+  const loginview = document.getElementById('loginview');
   const app = document.getElementById('app');
   const answers = {
     fit: document.getElementById('ans-fit'),
@@ -417,14 +319,14 @@ p,li{text-wrap:pretty}
 
   document.getElementById('auth-form').addEventListener('submit', (e) => {
     e.preventDefault();
-    auth.hidden = true;
+    loginview.hidden = true;
     app.hidden = false;
     document.getElementById('home-name').focus();
   });
 
   document.getElementById('signout').addEventListener('click', () => {
     app.hidden = true;
-    auth.hidden = false;
+    loginview.hidden = false;
     hideAnswers();
     document.getElementById('q').value = '';
     document.getElementById('email').focus();

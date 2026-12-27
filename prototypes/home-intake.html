@@ -22,33 +22,21 @@
 html{background:var(--ground);color-scheme:dark;scrollbar-color:var(--line) var(--ground)}
 body{margin:0;min-height:100dvh;font:400 15px/1.65 var(--inter);color:var(--text);caret-color:var(--pink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 ::selection{background:var(--pink);color:var(--ground)}
-a{color:var(--pink);text-decoration:none;transition:color .15s,border-color .15s}
+a{color:var(--pink);text-decoration:none;transition:color .15s}
 a:hover{color:var(--primary-hover)}
 :where(a,button,input,textarea,select,summary):focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:2px}
 .skip{position:absolute;left:-9999px;top:var(--s1);z-index:10;padding:var(--s1) var(--s2);background:var(--ground);color:var(--primary)}
 .skip:focus{left:var(--s1)}
 .wrap{width:100%;max-width:960px;margin:0 auto;padding-left:var(--s3);padding-right:var(--s3)}
 @media(min-width:721px){.wrap{padding-left:var(--s4);padding-right:var(--s4)}}
-.top{border-bottom:1px solid var(--line)}
-.top-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s1) var(--s3);min-height:64px;padding-top:var(--s1);padding-bottom:var(--s1)}
-.wordmark{font:600 17px/1.3 var(--sg);letter-spacing:-.01em;color:var(--primary);white-space:nowrap}
-.wordmark em{font-style:normal;font-weight:500;color:var(--tertiary)}
-.back{font-size:13.5px;line-height:1.5;white-space:nowrap}
-.intro{padding-top:var(--s5)}
-@media(max-width:720px){.intro{padding-top:var(--s4)}}
-h1{margin:0;font:700 clamp(30px,6vw,44px)/1.05 var(--sg);letter-spacing:-.03em;color:var(--strong);text-wrap:balance}
-.lede{margin:var(--s2) 0 0;font-size:17px;line-height:1.55;color:var(--secondary)}
+.intro{padding-top:var(--s3)}
+.back{font-size:13.5px;line-height:1.5}
+h1{margin:12px 0 0;font:700 clamp(28px,5vw,40px)/1.05 var(--sg);letter-spacing:-.03em;color:var(--strong);text-wrap:balance}
 .stage{margin-top:var(--s4)}
-h2{margin:0 0 var(--s1);font:600 17px/1.3 var(--sg);letter-spacing:-.01em;color:var(--strong)}
+h2{margin:0 0 var(--s2);font:600 17px/1.3 var(--sg);letter-spacing:-.01em;color:var(--strong)}
 h2:focus{outline:none}
-h3{margin:0 0 var(--s1);font:600 15px/1.35 var(--sg);color:var(--strong)}
 p{margin:0 0 var(--s2)}
-.band{padding:var(--s3) 0;border-top:1px solid var(--line)}
-.band:last-of-type{border-bottom:1px solid var(--line)}
-.note{margin:0;font-size:13.5px;line-height:1.5;color:var(--tertiary)}
-.label{margin:0 0 var(--s1);font:500 12px/1.4 var(--inter);letter-spacing:.08em;text-transform:uppercase;color:var(--tertiary)}
-.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
-@media(max-width:620px){.split{grid-template-columns:1fr}}
+[hidden]{display:none!important}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);padding:10px 16px;border:1px solid transparent;border-radius:6px;background:var(--pink);color:var(--ground);font:600 13.5px/1 var(--inter);cursor:pointer;transition:background .15s,transform .12s}
 .btn:hover{background:color-mix(in srgb,var(--pink) 86%,white);color:var(--ground)}
 .btn:active{transform:translateY(1px)}
@@ -60,175 +48,122 @@ p{margin:0 0 var(--s2)}
 .field label{font-size:13.5px;line-height:1.5;color:var(--secondary)}
 .field input,.field textarea,.field select{width:100%;padding:10px 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--ground);color:var(--text);font:400 15px/1.5 var(--inter)}
 .field textarea{resize:vertical;min-height:120px}
-.field input::placeholder,.field textarea::placeholder{color:var(--tertiary)}
 .field input:hover,.field textarea:hover,.field select:hover{border-color:var(--tertiary)}
 .field input:focus-visible,.field textarea:focus-visible,.field select:focus-visible{outline:2px solid var(--pink);outline-offset:1px;border-color:transparent}
-.chips{display:flex;flex-wrap:wrap;gap:var(--s1)}
-.chip{padding:5px 10px;border:1px solid var(--line-strong);border-radius:999px;font-size:12px;line-height:1.4;letter-spacing:.04em;color:var(--secondary)}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;font-variant-numeric:tabular-nums}
-footer{border-top:1px solid var(--line);margin-top:var(--s6)}
-@media(max-width:720px){footer{margin-top:var(--s5)}}
-.foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s1) var(--s3);padding-top:var(--s3);padding-bottom:var(--s5)}
-.foot-in p{margin:0;font-size:13.5px;line-height:1.5;color:var(--tertiary)}
-p,li{text-wrap:pretty}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-
-/* Intake additions */
-[hidden]{display:none!important}
-.planlayout{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3);margin-top:var(--s2)}
-@media(min-width:860px){.planlayout.loaded{grid-template-columns:minmax(0,1fr) 380px;align-items:start;column-gap:var(--s4)}}
+.band{padding:var(--s2) 0 var(--s3);border-bottom:1px solid var(--line)}
+.band:first-child{border-top:1px solid var(--line)}
+.planlayout{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3);align-items:start}
+@media(min-width:860px){.planlayout.loaded{grid-template-columns:minmax(0,1fr) 380px;column-gap:var(--s4);align-items:center}}
 .plancol{min-width:0}
-.drop{border:1px dashed var(--line-strong);border-radius:6px;padding:var(--s3);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2)}
-.drop.loaded{border-style:solid}
-.drop p{margin:0}
-.drop .actions{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.actions{display:flex;flex-wrap:wrap;gap:var(--s1)}
 .err{margin:var(--s1) 0 0;font-size:13.5px;line-height:1.5;color:var(--pink)}
 .err:focus{outline:none}
 .planprev{margin:0 auto;max-width:420px;width:100%}
 .planprev svg{display:block;width:100%;height:auto}
 @media(min-width:860px){.planlayout.loaded .planprev{margin:0;max-width:none}}
-.planprev figcaption{margin-top:8px}
-.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);margin-top:var(--s2);align-items:start}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);align-items:start}
 @media(max-width:560px){.photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ph{margin:0}
-.ph svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
-.ph figcaption{margin-top:6px;font-size:12.5px;line-height:1.4;color:var(--tertiary)}
-.addph{border:1px dashed var(--line-strong);border-radius:6px;background:transparent;color:var(--pink);font:500 13.5px/1.4 var(--inter);cursor:pointer;padding:12px 16px;text-align:center;width:100%;margin-top:var(--s2);transition:border-color .15s,color .15s}
+.ph svg{display:block;width:100%;height:auto}
+.addph{width:100%;margin-top:var(--s2);padding:12px 16px;border:1px dashed var(--line-strong);border-radius:6px;background:transparent;color:var(--pink);font:500 13.5px/1.4 var(--inter);cursor:pointer;text-align:center;transition:border-color .15s,color .15s}
 .addph:hover{border-color:var(--pink);color:var(--primary-hover)}
-.addph:disabled{opacity:.45;cursor:not-allowed;color:var(--tertiary)}
-#photo-limit{margin-top:var(--s2)}
 .details{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s2)}
 @media(min-width:860px){.details{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s3)}}
-.details .field+.field{margin-top:0}
 .details .field-wide{grid-column:1/-1}
 .details .btn{grid-column:1/-1;justify-self:start;margin-top:var(--s1)}
-.saved .sheetname{margin:0 0 var(--s1);font:600 20px/1.25 var(--sg);letter-spacing:-.015em;color:var(--strong)}
-.saved-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3)}
-@media(min-width:860px){.saved-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s4);align-items:start}}
-.saved-grid .facts{margin:0}
-.saved-grid .rooms{margin:0}
-.saved-grid .label{margin-bottom:6px;padding-left:0}
-.facts{list-style:none;margin:var(--s2) 0 var(--s2);padding:0}
-.facts li{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.45}
-.facts b{font-weight:500;color:var(--strong)}
-.facts span{color:var(--secondary)}
-.facts em{margin-left:auto;font-style:normal;color:var(--pink);font-variant-numeric:tabular-nums}
+.saved .sheetname{margin:0 0 var(--s2);font:600 20px/1.25 var(--sg);letter-spacing:-.015em;color:var(--strong)}
 .rooms{list-style:none;margin:0 0 var(--s3);padding:0}
-.rooms li{padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.45;color:var(--secondary)}
+.rooms li{padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.45;color:var(--secondary)}
 .plan-svg text{font-family:var(--inter);font-size:11.5px;fill:var(--secondary)}
 .plan-svg .rn{font-family:var(--sg);font-weight:600;font-size:14px;letter-spacing:-.01em;fill:var(--strong)}
 .plan-svg.ov .rn{font-size:20px}
 .plan-svg.ov text:not(.rn){font-size:16px}
-.exist{fill:#161929;stroke:#5b6077;stroke-width:1.2}
-.exist-2{fill:#22263b;stroke:#5b6077;stroke-width:1}
 .wall{fill:#090a17;stroke:#3a3e52;stroke-width:1.5}
 .room{fill:#10122a;stroke:#34384c;stroke-width:1}
+p,li{text-wrap:pretty}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap top-in">
-    <span class="wordmark">aivara <em>prototype</em></span>
-    <a class="back" href="../">← Back to the plan</a>
-  </div>
-</header>
 <main id="main" class="wrap">
   <header class="intro">
+    <a class="back" href="../">← Back</a>
     <h1>Home intake</h1>
-    <p class="lede">How the app gets your home: the plan, a few photos, the details. Mock uploads — use the example data, add a photo, save the home sheet the questions run against.</p>
   </header>
 
   <section class="stage" aria-label="Prototype">
-
     <section class="band" aria-labelledby="plan-h">
       <h2 id="plan-h">Plan</h2>
-      <p class="note">A floor plan is the base of the sheet. For the POC any file shows the example plan; nothing is uploaded.</p>
       <div class="planlayout" id="plan-layout">
         <div class="plancol">
-          <div class="drop">
-            <p>Floor plan · Lindgatan 4B, 2 tr</p>
-            <div class="actions">
-              <button type="button" class="btn sm" id="use-example">Use the example plan</button>
-              <button type="button" class="btn ghost sm" id="pick-file">Choose a file (mock)</button>
-              <input id="plan-file" type="file" accept="image/*,.pdf" hidden />
-            </div>
+          <div class="actions">
+            <button type="button" class="btn ghost sm" id="use-example">Use example plan</button>
+            <button type="button" class="btn sm" id="pick-file">Choose file</button>
+            <input id="plan-file" type="file" accept="image/*,.pdf" hidden />
           </div>
-          <p class="note" id="plan-status" hidden></p>
-          <p class="err" id="plan-err" role="alert" tabindex="-1" hidden>Pick a plan first — the example plan is one click.</p>
+          <p class="err" id="plan-err" role="alert" tabindex="-1" hidden>Add a plan first.</p>
         </div>
         <figure class="planprev" id="plan-preview" hidden>
-        <svg class="plan-svg ov" viewBox="0 0 492 492" role="img" aria-label="Example floor plan: living room and bedroom on the left; kitchen, bathroom and hall on the right.">
-          <rect class="wall" x="12" y="12" width="468" height="468" rx="2"/>
-          <rect class="room" x="24" y="24" width="276" height="204"/>
-          <rect class="room" x="24" y="240" width="276" height="228"/>
-          <rect class="room" x="312" y="24" width="168" height="144"/>
-          <rect class="room" x="312" y="180" width="168" height="96"/>
-          <rect class="room" x="312" y="288" width="168" height="180"/>
-          <text class="rn" x="40" y="52">Living room</text>
-          <text x="40" y="72">4.6 × 3.4 m</text>
-          <text class="rn" x="40" y="268">Bedroom</text>
-          <text x="40" y="288">4.6 × 3.8 m</text>
-          <text class="rn" x="328" y="52">Kitchen</text>
-          <text x="328" y="72">2.8 × 2.4 m</text>
-          <text class="rn" x="328" y="208">Bathroom</text>
-          <text x="328" y="228">2.8 × 1.6 m</text>
-          <text class="rn" x="328" y="316">Hall</text>
-          <text x="328" y="336">2.8 × 3.0 m</text>
-        </svg>
-        <figcaption class="note">Example flat, rooms to scale.</figcaption>
+<svg class="plan-svg ov" viewBox="0 0 492 492" role="img" aria-label="Example floor plan: living room and bedroom on the left; kitchen, bathroom and hall on the right.">
+                    <rect class="wall" x="12" y="12" width="468" height="468" rx="2"/>
+                    <rect class="room" x="24" y="24" width="276" height="204"/>
+                    <rect class="room" x="24" y="240" width="276" height="228"/>
+                    <rect class="room" x="312" y="24" width="168" height="144"/>
+                    <rect class="room" x="312" y="180" width="168" height="96"/>
+                    <rect class="room" x="312" y="288" width="168" height="180"/>
+                    <text class="rn" x="40" y="52">Living room</text>
+                    <text x="40" y="72">4.6 × 3.4 m</text>
+                    <text class="rn" x="40" y="268">Bedroom</text>
+                    <text x="40" y="288">4.6 × 3.8 m</text>
+                    <text class="rn" x="328" y="52">Kitchen</text>
+                    <text x="328" y="72">2.8 × 2.4 m</text>
+                    <text class="rn" x="328" y="208">Bathroom</text>
+                    <text x="328" y="228">2.8 × 1.6 m</text>
+                    <text class="rn" x="328" y="316">Hall</text>
+                    <text x="328" y="336">2.8 × 3.0 m</text>
+                  </svg>
         </figure>
       </div>
     </section>
 
     <section class="band" aria-labelledby="photos-h">
       <h2 id="photos-h">Photos</h2>
-      <p class="note">A few shots of each room. The example home starts with three drawn mock photos; add up to six in total.</p>
       <div class="photos" id="photo-grid">
-        <figure class="ph">
-          <svg viewBox="0 0 200 110" role="img" aria-label="Mock photo of the living room: window, radiator and floor.">
-            <rect x="0" y="0" width="200" height="84" fill="#0f1124"/>
-            <rect x="0" y="84" width="200" height="26" fill="#0a0b17"/>
-            <line x1="0" y1="84" x2="200" y2="84" stroke="#2b2e41" stroke-width="1.5"/>
-            <rect x="24" y="16" width="66" height="46" fill="#090a15" stroke="#3a3e52" stroke-width="1.2"/>
-            <line x1="57" y1="16" x2="57" y2="62" stroke="#3a3e52" stroke-width="1"/>
-            <line x1="24" y1="39" x2="90" y2="39" stroke="#3a3e52" stroke-width="1"/>
-            <rect x="32" y="68" width="50" height="10" rx="2" fill="none" stroke="#5b6077" stroke-width="1"/>
-            <line x1="40" y1="70" x2="40" y2="76" stroke="#5b6077" stroke-width="1"/>
-            <line x1="50" y1="70" x2="50" y2="76" stroke="#5b6077" stroke-width="1"/>
-            <line x1="60" y1="70" x2="60" y2="76" stroke="#5b6077" stroke-width="1"/>
-            <line x1="70" y1="70" x2="70" y2="76" stroke="#5b6077" stroke-width="1"/>
-          </svg>
-          <figcaption>Living room · mock photo</figcaption>
-        </figure>
-        <figure class="ph">
-          <svg viewBox="0 0 200 110" role="img" aria-label="Mock photo of the bedroom: window and bed.">
-            <rect x="0" y="0" width="200" height="84" fill="#0f1124"/>
-            <rect x="0" y="84" width="200" height="26" fill="#0a0b17"/>
-            <line x1="0" y1="84" x2="200" y2="84" stroke="#2b2e41" stroke-width="1.5"/>
-            <rect x="126" y="14" width="46" height="40" fill="#090a15" stroke="#3a3e52" stroke-width="1.2"/>
-            <line x1="149" y1="14" x2="149" y2="54" stroke="#3a3e52" stroke-width="1"/>
-            <rect x="22" y="58" width="82" height="26" rx="2" fill="#161929" stroke="#5b6077" stroke-width="1.2"/>
-            <rect x="28" y="62" width="30" height="10" rx="2" fill="#22263b" stroke="#5b6077" stroke-width="1"/>
-          </svg>
-          <figcaption>Bedroom · mock photo</figcaption>
-        </figure>
-        <figure class="ph">
-          <svg viewBox="0 0 200 110" role="img" aria-label="Mock photo of the kitchen: upper cabinets, counter and window.">
-            <rect x="0" y="0" width="200" height="84" fill="#0f1124"/>
-            <rect x="0" y="84" width="200" height="26" fill="#0a0b17"/>
-            <line x1="0" y1="84" x2="200" y2="84" stroke="#2b2e41" stroke-width="1.5"/>
-            <rect x="18" y="16" width="96" height="18" rx="2" fill="#161929" stroke="#5b6077" stroke-width="1.2"/>
-            <rect x="18" y="56" width="132" height="18" rx="2" fill="#161929" stroke="#5b6077" stroke-width="1.2"/>
-            <line x1="64" y1="16" x2="64" y2="34" stroke="#5b6077" stroke-width="1"/>
-            <line x1="64" y1="56" x2="64" y2="74" stroke="#5b6077" stroke-width="1"/>
-            <rect x="150" y="22" width="34" height="34" fill="#090a15" stroke="#3a3e52" stroke-width="1.2"/>
-          </svg>
-          <figcaption>Kitchen · mock photo</figcaption>
-        </figure>
+        <figure class="ph"><svg viewBox="0 0 200 110" role="img" aria-label="Mock photo of the living room: window, radiator and floor.">
+                    <rect x="0" y="0" width="200" height="84" fill="#0f1124"/>
+                    <rect x="0" y="84" width="200" height="26" fill="#0a0b17"/>
+                    <line x1="0" y1="84" x2="200" y2="84" stroke="#2b2e41" stroke-width="1.5"/>
+                    <rect x="24" y="16" width="66" height="46" fill="#090a15" stroke="#3a3e52" stroke-width="1.2"/>
+                    <line x1="57" y1="16" x2="57" y2="62" stroke="#3a3e52" stroke-width="1"/>
+                    <line x1="24" y1="39" x2="90" y2="39" stroke="#3a3e52" stroke-width="1"/>
+                    <rect x="32" y="68" width="50" height="10" rx="2" fill="none" stroke="#5b6077" stroke-width="1"/>
+                    <line x1="40" y1="70" x2="40" y2="76" stroke="#5b6077" stroke-width="1"/>
+                    <line x1="50" y1="70" x2="50" y2="76" stroke="#5b6077" stroke-width="1"/>
+                    <line x1="60" y1="70" x2="60" y2="76" stroke="#5b6077" stroke-width="1"/>
+                    <line x1="70" y1="70" x2="70" y2="76" stroke="#5b6077" stroke-width="1"/>
+                  </svg></figure>
+        <figure class="ph"><svg viewBox="0 0 200 110" role="img" aria-label="Mock photo of the bedroom: window and bed.">
+                    <rect x="0" y="0" width="200" height="84" fill="#0f1124"/>
+                    <rect x="0" y="84" width="200" height="26" fill="#0a0b17"/>
+                    <line x1="0" y1="84" x2="200" y2="84" stroke="#2b2e41" stroke-width="1.5"/>
+                    <rect x="126" y="14" width="46" height="40" fill="#090a15" stroke="#3a3e52" stroke-width="1.2"/>
+                    <line x1="149" y1="14" x2="149" y2="54" stroke="#3a3e52" stroke-width="1"/>
+                    <rect x="22" y="58" width="82" height="26" rx="2" fill="#161929" stroke="#5b6077" stroke-width="1.2"/>
+                    <rect x="28" y="62" width="30" height="10" rx="2" fill="#22263b" stroke="#5b6077" stroke-width="1"/>
+                  </svg></figure>
+        <figure class="ph"><svg viewBox="0 0 200 110" role="img" aria-label="Mock photo of the kitchen: upper cabinets, counter and window.">
+                    <rect x="0" y="0" width="200" height="84" fill="#0f1124"/>
+                    <rect x="0" y="84" width="200" height="26" fill="#0a0b17"/>
+                    <line x1="0" y1="84" x2="200" y2="84" stroke="#2b2e41" stroke-width="1.5"/>
+                    <rect x="18" y="16" width="96" height="18" rx="2" fill="#161929" stroke="#5b6077" stroke-width="1.2"/>
+                    <rect x="18" y="56" width="132" height="18" rx="2" fill="#161929" stroke="#5b6077" stroke-width="1.2"/>
+                    <line x1="64" y1="16" x2="64" y2="34" stroke="#5b6077" stroke-width="1"/>
+                    <line x1="64" y1="56" x2="64" y2="74" stroke="#5b6077" stroke-width="1"/>
+                    <rect x="150" y="22" width="34" height="34" fill="#090a15" stroke="#3a3e52" stroke-width="1.2"/>
+                  </svg></figure>
       </div>
-      <button type="button" class="addph" id="add-photo">+ Add a photo (mock)</button>
-      <p class="note" id="photo-limit" hidden>Six mock photos is the limit for this POC.</p>
+      <button type="button" class="addph" id="add-photo">Add photo</button>
     </section>
 
     <section class="band" aria-labelledby="details-h">
@@ -239,54 +174,33 @@ p,li{text-wrap:pretty}
           <input id="hname" type="text" value="Lindgatan 4B, 2 tr" autocomplete="off" />
         </div>
         <div class="field">
-          <label for="ceiling">Ceiling height (m)</label>
+          <label for="ceiling">Ceiling (m)</label>
           <input id="ceiling" type="text" inputmode="decimal" value="2.6" autocomplete="off" />
         </div>
         <div class="field field-wide">
-          <label for="rooms-input">Rooms and sizes — one room per line</label>
+          <label for="rooms-input">Rooms (one per line)</label>
           <textarea id="rooms-input" rows="5">Living room 4.6 × 3.4 m
 Bedroom 4.6 × 3.8 m
 Kitchen 2.8 × 2.4 m
 Bathroom 2.8 × 1.6 m
 Hall 2.8 × 3.0 m</textarea>
         </div>
-        <button class="btn" type="submit">Save the home sheet</button>
+        <button class="btn" type="submit">Save</button>
       </form>
     </section>
 
     <section class="band saved" id="saved" hidden aria-labelledby="saved-h">
-      <h2 id="saved-h" tabindex="-1">Home sheet saved</h2>
+      <h2 id="saved-h" tabindex="-1">Saved</h2>
       <p class="sheetname" id="sheet-name">Lindgatan 4B, 2 tr</p>
-      <div class="saved-grid">
-        <ul class="facts">
-          <li><b>Rooms</b><span>from the details above</span><em id="sheet-rooms-count">5</em></li>
-          <li><b>Photos</b><span>mock photos in this session</span><em id="sheet-photos">3</em></li>
-          <li><b>Ceiling</b><span>height</span><em id="sheet-ceiling">2.6 m</em></li>
-        </ul>
-        <div>
-          <h4 class="label">Rooms</h4>
-          <ul class="rooms" id="sheet-rooms" aria-label="Rooms on the sheet"></ul>
-        </div>
-      </div>
-      <p class="note">These are the facts the questions in Ask-your-home run against.</p>
+      <ul class="rooms" id="sheet-rooms" aria-label="Rooms"></ul>
       <p><a class="btn" href="ask-your-home.html">Ask this home →</a></p>
     </section>
   </section>
 </main>
-<footer>
-  <div class="wrap foot-in">
-    <p>Prototype for the plan · mock uploads, example flat</p>
-    <p><a href="../">Plan</a></p>
-  </div>
-</footer>
-
-
-
 <script>
 (() => {
   const planFile = document.getElementById('plan-file');
   const preview = document.getElementById('plan-preview');
-  const status = document.getElementById('plan-status');
   const err = document.getElementById('plan-err');
   const exampleBtn = document.getElementById('use-example');
   const pickBtn = document.getElementById('pick-file');
@@ -296,44 +210,29 @@ Hall 2.8 × 3.0 m</textarea>
   const saved = document.getElementById('saved');
   const MAX_PHOTOS = 6;
   let planLoaded = false;
-
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const reveal = (el) => {
-    el.hidden = false;
-    el.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
-  };
 
-  const loadPlan = (label) => {
+  const loadPlan = () => {
     planLoaded = true;
     preview.hidden = false;
-    status.textContent = label;
-    status.hidden = false;
     err.hidden = true;
     exampleBtn.disabled = true;
-    exampleBtn.textContent = 'Example plan loaded';
-    exampleBtn.closest('.drop').classList.add('loaded');
     document.getElementById('plan-layout').classList.add('loaded');
   };
 
-  exampleBtn.addEventListener('click', () => loadPlan('Plan loaded — the example flat is shown.'));
+  exampleBtn.addEventListener('click', loadPlan);
   pickBtn.addEventListener('click', () => planFile.click());
   planFile.addEventListener('change', () => {
-    const f = planFile.files && planFile.files[0];
-    if (f) loadPlan(`“${f.name}” — mock upload: the example plan is shown.`);
+    if (planFile.files && planFile.files[0]) loadPlan();
   });
 
   addBtn.addEventListener('click', () => {
     const existing = photoGrid.querySelectorAll('.ph');
     const count = existing.length;
     if (count >= MAX_PHOTOS) return;
-    const node = existing[count % 3].cloneNode(true);
-    node.querySelector('figcaption').textContent = `Mock upload ${count + 1} · mock photo`;
-    photoGrid.appendChild(node);
+    photoGrid.appendChild(existing[count % 3].cloneNode(true));
     saved.hidden = true;
-    if (photoGrid.querySelectorAll('.ph').length >= MAX_PHOTOS) {
-      addBtn.hidden = true;
-      document.getElementById('photo-limit').hidden = false;
-    }
+    if (photoGrid.querySelectorAll('.ph').length >= MAX_PHOTOS) addBtn.hidden = true;
   });
 
   detailsForm.addEventListener('input', () => { saved.hidden = true; });
@@ -344,8 +243,7 @@ Hall 2.8 × 3.0 m</textarea>
       exampleBtn.focus();
       return;
     }
-    const name = document.getElementById('hname').value.trim() || 'Unnamed home';
-    const ceiling = document.getElementById('ceiling').value.trim() || '—';
+    const name = document.getElementById('hname').value.trim() || 'Home';
     const lines = document.getElementById('rooms-input').value.split('\n').map((s) => s.trim()).filter(Boolean);
     document.getElementById('sheet-name').textContent = name;
     const list = document.getElementById('sheet-rooms');
@@ -355,11 +253,9 @@ Hall 2.8 × 3.0 m</textarea>
       li.textContent = line;
       list.appendChild(li);
     }
-    document.getElementById('sheet-rooms-count').textContent = String(lines.length);
-    document.getElementById('sheet-photos').textContent = String(photoGrid.querySelectorAll('.ph').length);
-    document.getElementById('sheet-ceiling').textContent = `${ceiling} m`;
-    reveal(saved);
+    saved.hidden = false;
     document.getElementById('saved-h').focus({ preventScroll: true });
+    saved.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
   });
 })();
 </script>
